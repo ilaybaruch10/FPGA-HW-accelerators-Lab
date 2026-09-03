@@ -1,0 +1,57 @@
+========================================
+           LAB1 - VHDL Part 1
+        Concurrent Code Overview
+========================================
+
+In this lab, we develop fundamental skills in parallel hardware design using the VHDL language. The goal is to implement a system composed of multiple modules, where each module operates independently based on a chip select signal derived from the control input.
+
+========================================
+             System Overview
+========================================
+
+**INPUTS:**
+- `X`: Input signal.
+- `Y`: Input signal.
+- `ALUFN`: Control signal that determines the selected module and operation.
+  - `ALUFN[4:3]` selects the module:
+    - `01` -> AdderSub
+    - `10` -> Shifter
+    - `11` -> Logic
+  - `ALUFN[2:0]` determines the operation within the selected module.
+
+**OUTPUTS:**
+- `Z` (Zero Flag): Indicates if the result is zero.
+- `C` (Carry Flag): Indicates carry in arithmetic operations.
+- `N` (Negative Flag): Indicates if the result is negative.
+- `ALUout`: The computed result based on the selected module and operation.
+
+========================================
+            Module Descriptions
+========================================
+
+**AdderSub (`AdderSub.vhd`)**
+This module performs arithmetic operations based on the `ALUFN` input. It executes either addition or subtraction between `X` and `Y` using a Full Adder (FA),
+Additionally, it supports the NEG operation, which calculates `-X` by invert all his bits and add 1 , Y+1 and Y-1 operations.
+
+**Shifter (`Shifter.vhd`)**
+This module implements a barrel shifter that shifts the `Y` input based on the `alufn` control signal:
+- `alufn[2:0] = 000` -> Left shift
+- `alufn[2:0] = 001` -> Right shift
+The shifting process is executed across `k` layers (`k = log2(n)`). At each layer, the decision to shift is determined by the corresponding bit in `X`. If the bit is `0`, the layer output remains unchanged; otherwise, the shift occurs accordingly.
+
+**Logic (`Logic.vhd`)**
+This module performs various bitwise logical operations on `X` and `Y` based on the `akufn` input. The logical operations are implemented directly using VHDL’s synthesizable logical functions, allowing efficient execution.
+
+**Top (`top.vhd`)**
+The top module acts as the system controller, managing input distribution and output classification. It routes signals to the appropriate module based on `ALUFN` and selects the correct output accordingly.
+
+**FullAdder (`FA.vhd`)**
+This module implements a Full Adder, which forms the core of arithmetic operations in the `AdderSub` module.
+
+**Package (`aux_package.vhd`)**
+This package file contains all necessary components required for the laboratory, allowing modular and reusable design.
+
+========================================
+            End of Document
+========================================
+
