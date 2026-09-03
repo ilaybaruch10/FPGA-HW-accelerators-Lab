@@ -1,0 +1,133 @@
+==========================================================================================================
+ Control_tb -- LIST-VIEW CHECKPOINT GOLDEN
+ One row per rising clock edge (strobe period = 20 ns starting at 10 ns).
+ Diff your `write list control_list.lst` output against these expected values.
+==========================================================================================================
+ Column legend  (all bits except RFaddr_rd/RFaddr_wr/ALUFN which are binary vectors):
+
+   T_ns  = simulation time   (rising-edge samples)
+   state = /control_tb/U_DUT/current_state
+
+   IR P P A   |  C F C R R  |  Rrd Rwr  |  DA DO DW  |  I1 I2  |  ALUFN  |  d
+   in C C i   |  i l o F F  |          |  i  u  r   |          |        |  o
+      i s n   |  n g u i o  |          |             |          |        |  n
+      n e     |    E t n u  |          |             |          |        |  e
+            l
+       (= IRin PCin PCsel Ain  Cin FlagEn Cout RFin RFout  RFaddr_rd RFaddr_wr  DTCM_addr_in DTCM_out DTCM_wr  Imm1_in Imm2_in  ALUFN  done)
+
+==========================================================================================================
+T_ns   state         IR P P A | C F C R R | Rrd Rwr | DA DO DW | I1 I2 | ALUFN | d
+==========================================================================================================
+;----------------------------- TEST 1 : RESET held + S_FETCH outputs -----------------------------------
+   0   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+  10   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; rst=1
+  30   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; rst=1
+  50   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; rst=1 last cycle
+                                                                                    ; rst falls 0; @60ns TB asserts FETCH outputs
+;----------------------------- TEST 2 : add  (FETCH-DEC1-R_DEC2_EX-R_WB-FETCH) -------------------------
+  70   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; add=1 -> RF[rb]->REG-A
+  90   S_R_DEC2_EX    0  0 0 0 | 1 1 0 0 1 | 10  00  | 0  0  0  | 0  0  | 0000  | 0   ; add: ALUFN=add, Cin+FlagEn
+ 110   S_R_WB         0  0 0 0 | 0 0 1 1 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; Cout+RFin writeback
+ 130   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 3 : sub (only checks ALUFN in R_DEC2_EX) ---------------------------
+ 150   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; sub=1
+ 170   S_R_DEC2_EX    0  0 0 0 | 1 1 0 0 1 | 10  00  | 0  0  0  | 0  0  | 0001  | 0   ; ALUFN=sub
+ 190   S_R_WB         0  0 0 0 | 0 0 1 1 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 210   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 4a : and ----------------------------------------------------------
+ 230   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; andOp=1
+ 250   S_R_DEC2_EX    0  0 0 0 | 1 1 0 0 1 | 10  00  | 0  0  0  | 0  0  | 0010  | 0   ; ALUFN=and
+ 270   S_R_WB         0  0 0 0 | 0 0 1 1 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 290   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 4b : or -----------------------------------------------------------
+ 310   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 330   S_R_DEC2_EX    0  0 0 0 | 1 1 0 0 1 | 10  00  | 0  0  0  | 0  0  | 0011  | 0   ; ALUFN=or
+ 350   S_R_WB         0  0 0 0 | 0 0 1 1 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 370   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 4c : xor ----------------------------------------------------------
+ 390   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 410   S_R_DEC2_EX    0  0 0 0 | 1 1 0 0 1 | 10  00  | 0  0  0  | 0  0  | 0100  | 0   ; ALUFN=xor
+ 430   S_R_WB         0  0 0 0 | 0 0 1 1 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 450   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 5 : mov (single-cycle in DEC1) ------------------------------------
+ 470   S_DEC1         0  0 0 0 | 0 0 0 1 0 | 01  00  | 0  0  0  | 1  0  | 0000  | 0   ; mov -> Imm1->RF[ra]
+ 490   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 6 : jmp (unconditional branch in DEC1) -----------------------------
+ 510   S_DEC1         0  1 1 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; jmp -> PCin+PCsel=BRANCH
+ 530   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 7a : jc taken (Cflag=1) -------------------------------------------
+ 550   S_DEC1         0  1 1 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; PCin+PCsel asserted
+ 570   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 7b : jc NOT taken (Cflag=0) ---------------------------------------
+ 590   S_DEC1         0  0 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; PCin=0 (not taken)
+ 610   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 8a : jnc taken (Cflag=0) ------------------------------------------
+ 630   S_DEC1         0  1 1 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 650   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 8b : jnc NOT taken (Cflag=1) --------------------------------------
+ 670   S_DEC1         0  0 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 690   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 9 : ld (FETCH-DEC1-I_DEC2-I_AG-I_LD_WAIT-I_WB_MW-FETCH) -----------
+ 710   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; ld -> RF[rb]->REG-A
+ 730   S_I_DEC2       0  0 0 0 | 1 0 0 0 0 | 01  00  | 0  0  0  | 0  1  | 0000  | 0   ; ** FlagEn=0 (spec!) Imm2 EA
+ 750   S_I_AG         0  0 0 0 | 0 0 1 0 0 | 01  00  | 1  0  0  | 0  0  | 0000  | 0   ; Cout+DTCM_addr_in
+ 770   S_I_LD_WAIT    0  0 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; bubble cycle
+ 790   S_I_WB_MW      0  0 0 0 | 0 0 0 1 0 | 01  00  | 0  1  0  | 0  0  | 0000  | 0   ; DTCM_out+RFin
+ 810   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 10 : st (FETCH-DEC1-I_DEC2-I_AG-I_WB_MW-FETCH, NO LD_WAIT) --------
+ 830   S_DEC1         0  0 0 1 | 0 0 0 0 1 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+ 850   S_I_DEC2       0  0 0 0 | 1 0 0 0 0 | 01  00  | 0  0  0  | 0  1  | 0000  | 0   ; ** FlagEn=0 (spec!)
+ 870   S_I_AG         0  0 0 0 | 0 0 1 0 0 | 01  00  | 1  0  0  | 0  0  | 0000  | 0
+ 890   S_I_WB_MW      0  0 0 0 | 0 0 0 0 1 | 00  00  | 0  0  1  | 0  0  | 0000  | 0   ; RFout+DTCM_wr  (st)
+ 910   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 11 : done_op (pulse in DEC1) --------------------------------------
+ 930   S_DEC1         0  0 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 1   ; done=1
+ 950   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+;----------------------------- TEST 12 : ena=0 freezes FSM --------------------------------------------
+ 970   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; ena=0 (state frozen)
+ 990   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; ena=0 (still frozen)
+;------- ena released --------
+1010   S_DEC1         0  0 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0   ; no opcode -> safe default
+1030   S_FETCH        1  1 0 0 | 0 0 0 0 0 | 01  00  | 0  0  0  | 0  0  | 0000  | 0
+==========================================================================================================
+
+How to use in TextCompare:
+
+ 1. After running the simulation, in ModelSim transcript:
+       write list control_list.lst
+
+ 2. Open this file and control_list.lst side by side in TextCompare.
+
+ 3. The expected file has 47 rows. The ModelSim dump should have the same
+    sequence of state transitions. For each timestamp above, find the
+    matching row in control_list.lst and confirm:
+       - 'state' column matches
+       - All single-bit columns match (1 vs 0)
+       - RFaddr_rd / RFaddr_wr are SEL_RB="01" / SEL_RA="00" mostly,
+         with SEL_RC="10" only in S_R_DEC2_EX, and SEL_RA="00" in
+         S_I_WB_MW for st.
+       - ALUFN reflects the opcode in S_R_DEC2_EX only.
+
+ 4. Timing: exact times depend on rising-edge alignment. If your sim
+    is off by 10 ns from this golden, that just means your strobe
+    started one half-cycle differently -- the SEQUENCE of state
+    transitions and outputs is what matters.
+
+ 5. RED FLAGS that mean Control is broken:
+      - Any row in S_R_DEC2_EX with FlagEn = 0     (must be 1)
+      - Any row in S_I_DEC2 with FlagEn = 1        (must be 0 per Table 2)
+      - S_I_LD_WAIT row missing entirely from ld sequence
+      - S_I_LD_WAIT row PRESENT in st sequence (st must skip it)
+      - jc with Cflag=0 driving PCin=1   (or jc with Cflag=1 not driving)
+      - jnc with Cflag=1 driving PCin=1  (or jnc with Cflag=0 not driving)
+      - done = 1 in any row other than DEC1(done_op)
+      - State advancing while ena=0
+
+==========================================================================================================
+ Quick sanity check independent of the List view: the simulation
+ transcript MUST contain this final line:
+
+   # ** Note: === All Control unit tests PASSED ===
+
+ If you saw that line and NO "FAIL:" lines anywhere, Control is verified.
+==========================================================================================================

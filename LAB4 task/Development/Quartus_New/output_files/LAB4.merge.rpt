@@ -1,0 +1,793 @@
+Partition Merge report for LAB4
+Tue Jun  2 21:48:25 2026
+Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Partition Merge Summary
+  3. Partition Merge Netlist Types Used
+  4. Connections to In-System Debugging Instance "auto_signaltap_0"
+  5. Partition Merge Partition Statistics
+  6. Partition Merge Partition Pin Processing
+  7. Partition Merge Resource Usage Summary
+  8. Partition Merge RAM Summary
+  9. Partition Merge Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2021  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Partition Merge Summary                                                          ;
++------------------------------------+---------------------------------------------+
+; Partition Merge Status             ; Successful - Tue Jun  2 21:48:25 2026       ;
+; Quartus Prime Version              ; 21.1.0 Build 842 10/21/2021 SJ Lite Edition ;
+; Revision Name                      ; LAB4                                        ;
+; Top-level Entity Name              ; system_top                                  ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 2,482                                       ;
+;     Total combinational functions  ; 1,174                                       ;
+;     Dedicated logic registers      ; 1,966                                       ;
+; Total registers                    ; 1966                                        ;
+; Total pins                         ; 68                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 495,616                                     ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 1                                           ;
++------------------------------------+---------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Netlist Types Used                                                                                            ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Partition Name                 ; Partition Type ; Netlist Type Used ; Netlist Type Requested ; Partition Contents             ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Top                            ; User-created   ; Source File       ; Source File            ;                                ;
+; sld_hub:auto_hub               ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_hub:auto_hub               ;
+; sld_signaltap:auto_signaltap_0 ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_signaltap:auto_signaltap_0 ;
+; hard_block:auto_generated_inst ; Auto-generated ; Source File       ; Source File            ; hard_block:auto_generated_inst ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Connections to In-System Debugging Instance "auto_signaltap_0"                                                                                                                                                                                                ;
++--------------------------------------------------------------------------------------+--------------+-----------+--------------------------------+-------------------+------------------------------------------------------------------------------+---------+
+; Name                                                                                 ; Type         ; Status    ; Partition Name                 ; Netlist Type Used ; Actual Connection                                                            ; Details ;
++--------------------------------------------------------------------------------------+--------------+-----------+--------------------------------+-------------------+------------------------------------------------------------------------------+---------+
+; KEY[2]~input                                                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; KEY[2]                                                                       ; N/A     ;
+; KEY[2]~input                                                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; KEY[2]                                                                       ; N/A     ;
+; PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0]~clkctrl ; post-fitting ; connected ; Top                            ; post-synthesis    ; PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0] ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|gnd                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; auto_signaltap_0|vcc                                                                 ; post-fitting ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC                                          ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~108                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~108                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~108                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~108                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~112                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~112                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~112                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~112                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~128                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~128                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~128                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~128                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~129                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~129                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~129                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~129                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~130                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~130                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~130                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~130                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~131                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~131                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~131                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~131                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~65                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~65                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~65                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~65                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~66                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~66                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~66                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~66                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~67                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~67                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~67                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~67                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~68                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~68                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~68                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~68                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~69                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~69                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~69                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~69                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~70                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~70                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[0]~70                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~70                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~58                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~58                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~58                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~58                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~59                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~59                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~59                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~59                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~60                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~60                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~60                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~60                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~62                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~62                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~62                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~62                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~63                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~63                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~63                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~63                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~64                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~64                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~64                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~64                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~97                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~97                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[1]~97                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~97                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~113                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~113                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~113                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~113                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~124                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~124                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~124                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~124                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~125                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~125                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~125                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~125                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~126                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~126                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~126                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~126                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~127                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~127                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~127                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~127                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~77                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~77                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~77                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~77                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~78                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~78                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~78                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~78                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~79                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~79                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~79                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~79                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~80                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~80                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[2]~80                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~80                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~115                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~115                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~115                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~115                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~120                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~120                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~120                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~120                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~121                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~121                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~121                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~121                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~122                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~122                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~122                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~122                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~123                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~123                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~123                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~123                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~81                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~81                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~81                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~81                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~82                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~82                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~82                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~82                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~83                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~83                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~83                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~83                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~84                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~84                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[3]~84                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~84                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~109                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~109                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~109                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~109                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~114                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~114                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~114                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~114                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~116                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~116                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~116                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~116                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~117                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~117                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~117                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~117                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~118                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~118                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~118                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~118                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~119                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~119                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~119                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~119                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~71                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~71                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~71                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~71                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~72                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~72                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~72                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~72                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~85                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~85                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~85                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~85                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~86                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~86                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~86                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~86                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~87                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~87                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~87                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~87                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~88                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~88                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[4]~88                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~88                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~10                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~10                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~10                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~10                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~11                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~11                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~11                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~11                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~111                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~111                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~111                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~111                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~73                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~73                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~73                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~73                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~74                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~74                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~74                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~74                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~75                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~75                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~75                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~75                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~76                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~76                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~76                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~76                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~9                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~9                                  ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[5]~9                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~9                                  ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~100                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~100                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~100                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~100                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~101                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~101                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~101                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~101                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~102                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~102                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~102                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~102                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~103                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~103                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~103                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~103                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~104                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~104                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~104                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~104                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~105                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~105                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~105                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~105                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~106                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~106                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~106                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~106                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~107                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~107                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~107                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~107                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~61                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~61                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~61                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~61                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~92                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~92                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~92                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~92                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~99                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~99                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[6]~99                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~99                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~110                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~110                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~110                                        ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~110                                ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~89                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~89                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~89                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~89                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~90                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~90                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~90                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~90                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~91                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~91                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~91                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~91                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~93                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~93                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~93                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~93                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~94                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~94                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~94                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~94                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~95                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~95                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~95                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~95                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~96                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~96                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~96                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~96                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~98                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~98                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|ALUout_o[7]~98                                         ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~98                                 ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~1                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~1                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~1                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~1                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~2                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~2                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~2                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~2                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~3                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~3                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~3                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~3                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~4                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~4                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Cflag_o~4                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Cflag_o~4                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal14~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal14~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal14~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal14~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal14~1                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal14~1                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal14~1                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal14~1                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal14~2                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal14~2                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal14~2                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal14~2                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal4~0                                               ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal4~0                                       ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal4~0                                               ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal4~0                                       ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal4~1                                               ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal4~1                                       ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal4~1                                               ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal4~1                                       ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal9~0                                               ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal9~0                                       ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Equal9~0                                               ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Equal9~0                                       ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Vflag_o~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Vflag_o~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|Vflag_o~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|Vflag_o~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|v_a_msb~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|v_a_msb~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|v_a_msb~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|v_a_msb~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|v_b_msb~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|v_b_msb~0                                      ; N/A     ;
+; digital_system:u_ds|alu:u_alu|v_b_msb~0                                              ; post-fitting ; connected ; Top                            ; post-synthesis    ; digital_system:u_ds|alu:u_alu|v_b_msb~0                                      ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[0]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[0]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[0]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[0]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[1]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[1]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[1]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[1]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[2]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[2]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[2]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[2]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[3]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[3]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[3]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[3]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[4]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[4]                                                   ; N/A     ;
+; io_wrapper:u_io|ALUFN_q[4]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|ALUFN_q[4]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[0]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[0]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[0]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[0]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[1]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[1]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[1]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[1]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[2]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[2]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[2]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[2]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[3]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[3]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[3]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[3]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[4]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[4]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[4]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[4]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[5]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[5]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[5]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[5]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[6]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[6]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[6]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[6]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[7]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[7]                                                   ; N/A     ;
+; io_wrapper:u_io|X_low_q[7]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|X_low_q[7]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_disp[0]~0                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[0]~0                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[0]~0                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[0]~0                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[1]~1                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[1]~1                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[1]~1                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[1]~1                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[2]~2                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[2]~2                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[2]~2                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[2]~2                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[3]~3                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[3]~3                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[3]~3                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[3]~3                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[4]~4                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[4]~4                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[4]~4                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[4]~4                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[5]~5                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[5]~5                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[5]~5                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[5]~5                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[6]~6                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[6]~6                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[6]~6                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[6]~6                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[7]~7                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[7]~7                                                  ; N/A     ;
+; io_wrapper:u_io|Y_disp[7]~7                                                          ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_disp[7]~7                                                  ; N/A     ;
+; io_wrapper:u_io|Y_low_q[0]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[0]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[0]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[0]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[1]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[1]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[1]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[1]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[2]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[2]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[2]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[2]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[3]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[3]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[3]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[3]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[4]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[4]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[4]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[4]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[5]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[5]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[5]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[5]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[6]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[6]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[6]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[6]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[7]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[7]                                                   ; N/A     ;
+; io_wrapper:u_io|Y_low_q[7]                                                           ; post-fitting ; connected ; Top                            ; post-synthesis    ; io_wrapper:u_io|Y_low_q[7]                                                   ; N/A     ;
++--------------------------------------------------------------------------------------+--------------+-----------+--------------------------------+-------------------+------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Partition Statistics                                                                                                    ;
++---------------------------------------------+------+------------------+--------------------------------+--------------------------------+
+; Statistic                                   ; Top  ; sld_hub:auto_hub ; sld_signaltap:auto_signaltap_0 ; hard_block:auto_generated_inst ;
++---------------------------------------------+------+------------------+--------------------------------+--------------------------------+
+; Estimated Total logic elements              ; 317  ; 151              ; 2113                           ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Total combinational functions               ; 280  ; 125              ; 769                            ; 0                              ;
+; Logic element usage by number of LUT inputs ;      ;                  ;                                ;                                ;
+;     -- 4 input functions                    ; 214  ; 54               ; 401                            ; 0                              ;
+;     -- 3 input functions                    ; 41   ; 34               ; 234                            ; 0                              ;
+;     -- <=2 input functions                  ; 25   ; 37               ; 134                            ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Logic elements by mode                      ;      ;                  ;                                ;                                ;
+;     -- normal mode                          ; 265  ; 117              ; 680                            ; 0                              ;
+;     -- arithmetic mode                      ; 15   ; 8                ; 89                             ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Total registers                             ; 54   ; 90               ; 1822                           ; 0                              ;
+;     -- Dedicated logic registers            ; 54   ; 90               ; 1822                           ; 0                              ;
+;     -- I/O registers                        ; 0    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Virtual pins                                ; 0    ; 0                ; 0                              ; 0                              ;
+; I/O pins                                    ; 68   ; 0                ; 0                              ; 0                              ;
+; Embedded Multiplier 9-bit elements          ; 0    ; 0                ; 0                              ; 0                              ;
+; Total memory bits                           ; 0    ; 0                ; 495616                         ; 0                              ;
+; Total RAM block bits                        ; 0    ; 0                ; 0                              ; 0                              ;
+; JTAG                                        ; 1    ; 0                ; 0                              ; 0                              ;
+; PLL                                         ; 0    ; 0                ; 0                              ; 1                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Connections                                 ;      ;                  ;                                ;                                ;
+;     -- Input Connections                    ; 55   ; 133              ; 2605                           ; 1                              ;
+;     -- Registered Input Connections         ; 54   ; 101              ; 2098                           ; 0                              ;
+;     -- Output Connections                   ; 1190 ; 272              ; 34                             ; 1298                           ;
+;     -- Registered Output Connections        ; 42   ; 272              ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Internal Connections                        ;      ;                  ;                                ;                                ;
+;     -- Total Connections                    ; 2524 ; 952              ; 11241                          ; 1300                           ;
+;     -- Registered Connections               ; 578  ; 728              ; 8724                           ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; External Connections                        ;      ;                  ;                                ;                                ;
+;     -- Top                                  ; 0    ; 122              ; 1068                           ; 55                             ;
+;     -- sld_hub:auto_hub                     ; 122  ; 20               ; 263                            ; 0                              ;
+;     -- sld_signaltap:auto_signaltap_0       ; 1068 ; 263              ; 64                             ; 1244                           ;
+;     -- hard_block:auto_generated_inst       ; 55   ; 0                ; 1244                           ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Partition Interface                         ;      ;                  ;                                ;                                ;
+;     -- Input Ports                          ; 18   ; 45               ; 432                            ; 1                              ;
+;     -- Output Ports                         ; 54   ; 62               ; 257                            ; 1                              ;
+;     -- Bidir Ports                          ; 0    ; 0                ; 0                              ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Registered Ports                            ;      ;                  ;                                ;                                ;
+;     -- Registered Input Ports               ; 0    ; 4                ; 248                            ; 0                              ;
+;     -- Registered Output Ports              ; 0    ; 29               ; 243                            ; 0                              ;
+;                                             ;      ;                  ;                                ;                                ;
+; Port Connectivity                           ;      ;                  ;                                ;                                ;
+;     -- Input Ports driven by GND            ; 0    ; 0                ; 19                             ; 0                              ;
+;     -- Output Ports driven by GND           ; 0    ; 28               ; 2                              ; 0                              ;
+;     -- Input Ports driven by VCC            ; 0    ; 0                ; 13                             ; 0                              ;
+;     -- Output Ports driven by VCC           ; 0    ; 0                ; 1                              ; 0                              ;
+;     -- Input Ports with no Source           ; 0    ; 25               ; 125                            ; 0                              ;
+;     -- Output Ports with no Source          ; 0    ; 0                ; 0                              ; 0                              ;
+;     -- Input Ports with no Fanout           ; 0    ; 30               ; 139                            ; 0                              ;
+;     -- Output Ports with no Fanout          ; 0    ; 29               ; 245                            ; 0                              ;
++---------------------------------------------+------+------------------+--------------------------------+--------------------------------+
+Note: Resource usage numbers presented for Partitions containing post-synthesis logic are estimates.  For Partitions containing post-fit logic, resource usage numbers are accurate based on previous placement information.  Actual Fitter results may vary depending on current Fitter Preservation Level assignments.
+
+
++----------------------------------------------------------------------------------------+
+; Partition Merge Partition Pin Processing                                               ;
++-----------------------------------+-----------+---------------+----------+-------------+
+; Name                              ; Partition ; Type          ; Location ; Status      ;
++-----------------------------------+-----------+---------------+----------+-------------+
+; CLOCK_50                          ; Top       ; Input Port    ; n/a      ;             ;
+;     -- CLOCK_50                   ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- CLOCK_50~input             ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; GPIO_9                            ; Top       ; Output Port   ; n/a      ;             ;
+;     -- GPIO_9                     ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- GPIO_9~output              ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX0[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX0[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX0[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX1[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX1[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX1[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX2[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX2[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX2[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX3[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX3[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX3[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX4[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX4[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX4[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; HEX5[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- HEX5[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- HEX5[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; KEY[0]                            ; Top       ; Input Port    ; n/a      ;             ;
+;     -- KEY[0]                     ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- KEY[0]~input               ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; KEY[1]                            ; Top       ; Input Port    ; n/a      ;             ;
+;     -- KEY[1]                     ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- KEY[1]~input               ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; KEY[2]                            ; Top       ; Input Port    ; n/a      ;             ;
+;     -- KEY[2]                     ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- KEY[2]~input               ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; KEY[3]                            ; Top       ; Input Port    ; n/a      ;             ;
+;     -- KEY[3]                     ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- KEY[3]~input               ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[0]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[0]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[0]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[1]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[1]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[1]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[2]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[2]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[2]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[3]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[3]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[3]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[4]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[4]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[4]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[5]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[5]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[5]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[6]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[6]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[6]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[7]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[7]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[7]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[8]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[8]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[8]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; LEDR[9]                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- LEDR[9]                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- LEDR[9]~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[0]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[0]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[0]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[1]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[1]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[1]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[2]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[2]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[2]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[3]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[3]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[3]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[4]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[4]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[4]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[5]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[5]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[5]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[6]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[6]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[6]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[7]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[7]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[7]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[8]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[8]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[8]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; SW[9]                             ; Top       ; Input Port    ; n/a      ;             ;
+;     -- SW[9]                      ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- SW[9]~input                ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tck               ; Top       ; Input Port    ; n/a      ;             ;
+;     -- altera_reserved_tck        ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tck~input  ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tdi               ; Top       ; Input Port    ; n/a      ;             ;
+;     -- altera_reserved_tdi        ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tdi~input  ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tdo               ; Top       ; Output Port   ; n/a      ;             ;
+;     -- altera_reserved_tdo        ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tdo~output ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tms               ; Top       ; Input Port    ; n/a      ;             ;
+;     -- altera_reserved_tms        ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tms~input  ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
++-----------------------------------+-----------+---------------+----------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Resource Usage Summary                                                                                     ;
++---------------------------------------------+------------------------------------------------------------------------------+
+; Resource                                    ; Usage                                                                        ;
++---------------------------------------------+------------------------------------------------------------------------------+
+; Estimated Total logic elements              ; 2,482                                                                        ;
+;                                             ;                                                                              ;
+; Total combinational functions               ; 1174                                                                         ;
+; Logic element usage by number of LUT inputs ;                                                                              ;
+;     -- 4 input functions                    ; 669                                                                          ;
+;     -- 3 input functions                    ; 309                                                                          ;
+;     -- <=2 input functions                  ; 196                                                                          ;
+;                                             ;                                                                              ;
+; Logic elements by mode                      ;                                                                              ;
+;     -- normal mode                          ; 1062                                                                         ;
+;     -- arithmetic mode                      ; 112                                                                          ;
+;                                             ;                                                                              ;
+; Total registers                             ; 1966                                                                         ;
+;     -- Dedicated logic registers            ; 1966                                                                         ;
+;     -- I/O registers                        ; 0                                                                            ;
+;                                             ;                                                                              ;
+; I/O pins                                    ; 68                                                                           ;
+; Total memory bits                           ; 495616                                                                       ;
+;                                             ;                                                                              ;
+; Embedded Multiplier 9-bit elements          ; 0                                                                            ;
+;                                             ;                                                                              ;
+; Total PLLs                                  ; 1                                                                            ;
+;     -- PLLs                                 ; 1                                                                            ;
+;                                             ;                                                                              ;
+; Maximum fan-out node                        ; PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0] ;
+; Maximum fan-out                             ; 1299                                                                         ;
+; Total fan-out                               ; 13121                                                                        ;
+; Average fan-out                             ; 3.85                                                                         ;
++---------------------------------------------+------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge RAM Summary                                                                                                                                                                                                                                                                                 ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+------+
+; Name                                                                                                                                                                                                  ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF  ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+------+
+; sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|altsyncram:\stp_non_zero_ram_gen:stp_buffer_ram|altsyncram_6e24:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 4096         ; 121          ; 4096         ; 121          ; 495616 ; None ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+------+
+
+
++--------------------------+
+; Partition Merge Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Partition Merge
+    Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+    Info: Processing started: Tue Jun  2 21:48:24 2026
+Info: Command: quartus_cdb --read_settings_files=off --write_settings_files=off LAB4 -c LAB4 --merge=on
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (35007): Using synthesis netlist for partition "Top"
+Info (35007): Using synthesis netlist for partition "sld_hub:auto_hub"
+Info (35007): Using synthesis netlist for partition "sld_signaltap:auto_signaltap_0"
+Info (35024): Successfully connected in-system debug instance "auto_signaltap_0" to all 275 required data inputs, trigger inputs, acquisition clocks, and dynamic pins
+Info (35002): Resolved and merged 3 partition(s)
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
+Critical Warning (138067): Current license file does not support incremental compilation. The Quartus Prime software removes all the user-specified design partitions in the design automatically.
+Info (21057): Implemented 2794 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 18 input pins
+    Info (21059): Implemented 54 output pins
+    Info (21061): Implemented 2599 logic cells
+    Info (21064): Implemented 121 RAM segments
+    Info (21065): Implemented 1 PLLs
+Info: Quartus Prime Partition Merge was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4739 megabytes
+    Info: Processing ended: Tue Jun  2 21:48:25 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

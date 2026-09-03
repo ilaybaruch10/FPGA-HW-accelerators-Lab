@@ -1,0 +1,99 @@
+================================================================================================================================
+ Top_tb -- LIST-VIEW CHECKPOINT GOLDEN
+ Column order matches the ModelSim List window (per the screenshot):
+   ps | done | current_state | IR_q | PC_q | sysRF(0..5) | sysRF(8..11) | sysRAM(0) | Cflag_q | Zflag_q | Nflag_q
+================================================================================================================================
+  T_ns    D  state          IR    PC   R0    R1    R2    R3    R4    R5    R8    R9    R10   R11    M0     C Z N   ; note
+--------------------------------------------------------------------------------------------------------------------------------
+;------------------------------ Phase 1: RESET + ITCM load (rst held = '1' throughout) ----------------------------------------
+     0    0  S_FETCH        0000  00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; initial
+    10    0  S_FETCH        0000  00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0
+    70    0  S_FETCH        0000  00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; ITCM[0] write
+   170    0  S_FETCH        0000  00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; mid-init
+   370    0  S_FETCH        0000  00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; ITCM[15] write (last)
+;------------------------------ Phase 2: rst -> 0 , ena -> 1 (at t=380 falling) ; CPU starts ----------------------------------
+   390    0  S_DEC1         C105  01   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; fetched mov r1,5
+   410    0  S_FETCH        C105  01   0000  0005  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; R1 = 5
+   430    0  S_DEC1         C207  02   0000  0005  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; fetched mov r2,7
+   450    0  S_FETCH        C207  02   0000  0005  0007  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; R2 = 7
+   470    0  S_DEC1         0312  03   0000  0005  0007  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; fetched add
+   490    0  S_R_DEC2_EX    0312  03   0000  0005  0007  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; A_q<-R1=5
+   510    0  S_R_WB         0312  03   0000  0005  0007  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; C_q<-12, flags 0/0/0
+   530    0  S_FETCH        0312  03   0000  0005  0007  000C  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; R3 = 0x000C
+   550    0  S_DEC1         1421  04   0000  0005  0007  000C  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; fetched sub r4,r2,r1
+   570    0  S_R_DEC2_EX    1421  04   0000  0005  0007  000C  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0
+   590    0  S_R_WB         1421  04   0000  0005  0007  000C  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   1 0 0   ; C_q<-2, Cflag=1 (no borrow)
+   610    0  S_FETCH        1421  04   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   1 0 0   ; R4 = 0x0002
+;------------------------------ jc +2 with Cflag=1  -> TAKEN, jumps to addr 8 -------------------------------------------------
+   630    0  S_DEC1         8002  05   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   1 0 0   ; fetched jc +2
+   650    0  S_FETCH        8002  08   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   1 0 0   ; ** PC <- 08 (skipped 5,6,7)
+   670    0  S_DEC1         2812  09   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   1 0 0   ; fetched and r8
+   690    0  S_R_DEC2_EX    2812  09   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   1 0 0
+   710    0  S_R_WB         2812  09   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU   UUUU   0 0 0   ; C_q<-5&7=5, flags 0/0/0
+   730    0  S_FETCH        2812  09   0000  0005  0007  000C  0002  UUUU  0005  UUUU  UUUU  UUUU   UUUU   0 0 0   ; R8 = 0x0005
+   750    0  S_DEC1         3912  0A   0000  0005  0007  000C  0002  UUUU  0005  UUUU  UUUU  UUUU   UUUU   0 0 0   ; fetched or r9
+   770    0  S_R_DEC2_EX    3912  0A   0000  0005  0007  000C  0002  UUUU  0005  UUUU  UUUU  UUUU   UUUU   0 0 0
+   790    0  S_R_WB         3912  0A   0000  0005  0007  000C  0002  UUUU  0005  UUUU  UUUU  UUUU   UUUU   0 0 0   ; C_q<-7
+   810    0  S_FETCH        3912  0A   0000  0005  0007  000C  0002  UUUU  0005  0007  UUUU  UUUU   UUUU   0 0 0   ; R9 = 0x0007
+   830    0  S_DEC1         4A12  0B   0000  0005  0007  000C  0002  UUUU  0005  0007  UUUU  UUUU   UUUU   0 0 0   ; fetched xor r10
+   850    0  S_R_DEC2_EX    4A12  0B   0000  0005  0007  000C  0002  UUUU  0005  0007  UUUU  UUUU   UUUU   0 0 0
+   870    0  S_R_WB         4A12  0B   0000  0005  0007  000C  0002  UUUU  0005  0007  UUUU  UUUU   UUUU   0 0 0   ; C_q<-2
+   890    0  S_FETCH        4A12  0B   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  UUUU   UUUU   0 0 0   ; R10 = 0x0002
+   910    0  S_DEC1         1B12  0C   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  UUUU   UUUU   0 0 0   ; fetched sub r11 (borrow!)
+   930    0  S_R_DEC2_EX    1B12  0C   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  UUUU   UUUU   0 0 0
+   950    0  S_R_WB         1B12  0C   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  UUUU   UUUU   0 0 1   ; ** C=0 borrow, N=1
+   970    0  S_FETCH        1B12  0C   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; R11 = 0xFFFE
+;------------------------------ jc +1 with Cflag=0  -> NOT taken, falls through to addr 13 ----------------------------------
+   990    0  S_DEC1         8001  0D   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; fetched jc +1
+  1010    0  S_FETCH        8001  0D   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; ** PC stays 0D (not taken)
+  1030    0  S_DEC1         E300  0E   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; fetched st r3,0(r0)
+  1050    0  S_I_DEC2       E300  0E   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; A_q<-R0=0, EA calc starts
+  1070    0  S_I_AG         E300  0E   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; (flags PRESERVED)
+  1090    0  S_I_WB_MW      E300  0E   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   UUUU   0 0 1   ; AR<-0, will write
+  1110    0  S_FETCH        E300  0E   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   000C   0 0 1   ; ** M[0] = 0x000C
+  1130    0  S_DEC1         D500  0F   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   000C   0 0 1   ; fetched ld r5,0(r0)
+  1150    0  S_I_DEC2       D500  0F   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   000C   0 0 1
+  1170    0  S_I_AG         D500  0F   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   000C   0 0 1
+  1190    0  S_I_LD_WAIT    D500  0F   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   000C   0 0 1   ; (DTCM out register latching)
+  1210    0  S_I_WB_MW      D500  0F   0000  0005  0007  000C  0002  UUUU  0005  0007  0002  FFFE   000C   0 0 1   ; DTCM_out=000C on bus
+  1230    0  S_FETCH        D500  0F   0000  0005  0007  000C  0002   000C  0005  0007  0002  FFFE   000C   0 0 1   ; ** R5 = 0x000C
+  1250    1  S_DEC1         F000  10   0000  0005  0007  000C  0002  000C  0005  0007  0002  FFFE   000C   0 0 1   ; ** done pulse!
+  1270    1  S_DEC1         F000  10   0000  0005  0007  000C  0002  000C  0005  0007  0002  FFFE   000C   0 0 1   ; TB has frozen ena=0; FSM stuck in S_DEC1
+  1290    1  S_DEC1         F000  10   0000  0005  0007  000C  0002  000C  0005  0007  0002  FFFE   000C   0 0 1   ; (state held)
+  1310    1  S_DEC1         F000  10   0000  0005  0007  000C  0002  000C  0005  0007  0002  FFFE   000C   0 0 1   ; (state held)
+================================================================================================================================
+
+How to read this golden:
+
+ 1. Column order matches your List window EXACTLY (per the screenshot).
+ 2. Times are approximate -- exact ns depends on your clock alignment.
+    The SEQUENCE of states and the resulting register/memory values are
+    what must match.
+ 3. "UUUU" in the golden corresponds to "XXXX" in your list (ModelSim
+    displays uninitialized vectors as X in hex radix).  Semantically same.
+ 4. The CRITICAL checkpoints to eyeball (marked **):
+       650 ns : PC jumps from 5 -> 8                  (jc taken)
+       650 ns : sysRF(5) is still UUUU                (jc skipped mov)
+       950 ns : Cflag=0, Nflag=1 (borrow result)     (other Cflag direction)
+      1010 ns : PC stays at 0D (no jump)              (jc not taken)
+      1110 ns : M[0] = 0x000C                         (st succeeded)
+      1230 ns : R5 = 0x000C                           (ld got registered data)
+      1250 ns : done = 1                              (FSM raised the pulse)
+
+ 5. RED FLAGS (system broken if any of these true):
+       - PC=08 row missing  ==> jc taken path broken
+       - R5 != UUUU between t=730 and t=1230 ==> jc taken did NOT skip mov r5
+       - Nflag != 1 from t=970 onwards ==> N-flag latching wrong
+       - M[0] still UUUU at t=1110+ ==> st path broken
+       - R5 != 000C at end ==> ld writeback broken
+       - done never goes 1 ==> FSM stuck (timeout will fire)
+
+================================================================================================================================
+ Transcript sanity check (independent of the List view):
+
+    # ** Note: ITCM programmed (16 instructions)
+    # ** Note: CPU released - waiting for 'done' pulse...
+    # ** Note: 'done' detected - halting CPU
+    # ** Note: PASS: M[0] = 0x000C  (Top integration verified)
+    # ** Note: === Simulation complete ===
+================================================================================================================================

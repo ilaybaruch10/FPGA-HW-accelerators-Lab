@@ -1,0 +1,17 @@
+quit -sim
+cd "C:/Users/ilay2/Desktop/LAB4 task"
+
+vlib work
+vcom DUT/aux_package.vhd
+vcom DUT/FA.vhd
+vcom DUT/AdderSub.vhd
+vcom DUT/Logic.vhd
+vcom DUT/Shifter.vhd
+vcom DUT/alu.vhd
+vcom DUT/pwm_unit.vhd
+vcom DUT/digital_system.vhd
+vcom TB/tb.vhd
+
+vsim work.tb
+do SIM/wave.do
+run 8us

@@ -1,0 +1,149 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "ALUout_o[0]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[2]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[3]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[4]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[5]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[6]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUout_o[7]",
+					"strict" : false
+				},
+				{
+					"name" : "Nflag_o",
+					"strict" : false
+				},
+				{
+					"name" : "Cflag_o",
+					"strict" : false
+				},
+				{
+					"name" : "Zflag_o",
+					"strict" : false
+				},
+				{
+					"name" : "Vflag_o",
+					"strict" : false
+				},
+				{
+					"name" : "rst_i",
+					"strict" : false
+				},
+				{
+					"name" : "clk_i",
+					"strict" : false
+				},
+				{
+					"name" : "ALUFN_i[3]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUFN_i[4]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUFN_i[0]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUFN_i[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUFN_i[2]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[0]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[0]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[1]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[3]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[2]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[2]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[1]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[7]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[6]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[5]",
+					"strict" : false
+				},
+				{
+					"name" : "Y_i[4]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[3]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[4]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[5]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[6]",
+					"strict" : false
+				},
+				{
+					"name" : "X_i[7]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

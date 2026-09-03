@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\DUT\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\TB\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\SIM\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\Quartus\\\\SynopsisDesignConstraints\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\Quartus\\\\pinPlanner\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\Quartus\\\\SignalTap\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\DOC\")",
+      "Bash(cp \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\LAB1 task\\\\DUT\\\\FA.vhd\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\LAB1 task\\\\DUT\\\\AdderSub.vhd\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\LAB1 task\\\\DUT\\\\Logic.vhd\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\LAB1 task\\\\DUT\\\\Shifter.vhd\" \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\DUT\\\\\" && ls \"C:\\\\Users\\\\ilay2\\\\Desktop\\\\לימודים\\\\מעבדה - VHDL מאיצי חומרה\\\\LAB4 task\\\\DUT\")"
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+Design Assistant report for LAB4
+Tue Jun  2 20:59:43 2026
+Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Design Assistant Summary
+  3. Design Assistant Settings
+  4. Information only Violations
+  5. Design Assistant Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2021  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------+
+; Design Assistant Summary                                                ;
++-----------------------------------+-------------------------------------+
+; Design Assistant Status           ; Analyzed - Tue Jun  2 20:59:43 2026 ;
+; Revision Name                     ; LAB4                                ;
+; Top-level Entity Name             ; system_top                          ;
+; Family                            ; Cyclone IV E                        ;
+; Total Critical Violations         ; 0                                   ;
+; Total High Violations             ; 0                                   ;
+; Total Medium Violations           ; 0                                   ;
+; Total Information only Violations ; 57                                  ;
+; - Rule T101                       ; 7                                   ;
+; - Rule T102                       ; 50                                  ;
++-----------------------------------+-------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Design Assistant Settings                                                                                                                                                                ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+----+
+; Option                                                                                                                                                               ; Setting      ; To ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+----+
+; Design Assistant mode                                                                                                                                                ; Post-Fitting ;    ;
+; Threshold value for clock net not mapped to clock spines rule                                                                                                        ; 25           ;    ;
+; Minimum number of clock port feed by gated clocks                                                                                                                    ; 30           ;    ;
+; Minimum number of node fan-out                                                                                                                                       ; 30           ;    ;
+; Maximum number of nodes to report                                                                                                                                    ; 50           ;    ;
+; Rule C101: Gated clock should be implemented according to the Intel FPGA standard scheme                                                                             ; On           ;    ;
+; Rule C102: Logic cell should not be used to generate an inverted clock signal                                                                                        ; On           ;    ;
+; Rule C103: Gated clock does not feed at least a pre-defined number of clock ports to effectively save power                                                          ; On           ;    ;
+; Rule C104: Clock signal source should drive only clock input ports                                                                                                   ; On           ;    ;
+; Rule C105: Clock signal should be a global signal                                                                                                                    ; On           ;    ;
+; Rule C106: Clock signal source should not drive registers triggered by different clock edges                                                                         ; On           ;    ;
+; Rule R101: Combinational logic used as a reset signal should be synchronized                                                                                         ; On           ;    ;
+; Rule R102: External reset signals should be synchronized using two cascaded registers                                                                                ; On           ;    ;
+; Rule R103: External reset signal should be correctly synchronized                                                                                                    ; On           ;    ;
+; Rule R104: The reset signal that is generated in one clock domain and used in another clock domain should be correctly synchronized                                  ; On           ;    ;
+; Rule R105: The reset signal that is generated in one clock domain and used in another clock domain should be synchronized                                            ; On           ;    ;
+; Rule T101: Nodes with more than the specified number of fan-outs                                                                                                     ; On           ;    ;
+; Rule T102: Top nodes with the highest number of fan-outs                                                                                                             ; On           ;    ;
+; Rule A101: Design should not contain combinational loops                                                                                                             ; On           ;    ;
+; Rule A102: Register output should not drive its own control signal directly or through combinational logic                                                           ; On           ;    ;
+; Rule A103: Design should not contain delay chains                                                                                                                    ; On           ;    ;
+; Rule A104: Design should not contain ripple clock structures                                                                                                         ; On           ;    ;
+; Rule A105: Pulses should not be implemented asynchronously                                                                                                           ; On           ;    ;
+; Rule A106: Multiple pulses should not be generated in design                                                                                                         ; On           ;    ;
+; Rule A107: Design should not contain SR latches                                                                                                                      ; On           ;    ;
+; Rule A108: Design should not contain latches                                                                                                                         ; On           ;    ;
+; Rule S101: Output enable and input of the same tri-state node should not be driven by same signal source                                                             ; On           ;    ;
+; Rule S102: Synchronous port and asynchronous port of the same register should not be driven by the same signal source                                                ; On           ;    ;
+; Rule S103: More than one asynchronous port of a register should not be driven by the same signal source                                                              ; On           ;    ;
+; Rule S104: Clock port and any other port of a register should not be driven by the same signal source                                                                ; On           ;    ;
+; Rule D101: Data bits are not synchronized when transferred between asynchronous clock domains                                                                        ; On           ;    ;
+; Rule D102: Multiple data bits that are transferred across asynchronous clock domains are synchronized, but not all bits may be aligned in the receiving clock domain ; On           ;    ;
+; Rule D103: Data bits are not correctly synchronized when transferred between asynchronous clock domains                                                              ; On           ;    ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+----+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Information only Violations                                                                                                                                       ;
++------------------------------------------------------------------+--------------------------------------------------------------------------------------+---------+
+; Rule name                                                        ; Name                                                                                 ; Fan-Out ;
++------------------------------------------------------------------+--------------------------------------------------------------------------------------+---------+
+; Rule T101: Nodes with more than the specified number of fan-outs ; io_wrapper:u_io|ALUFN_q[4]                                                           ; 44      ;
+; Rule T101: Nodes with more than the specified number of fan-outs ; PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0]~clkctrl ; 54      ;
+; Rule T101: Nodes with more than the specified number of fan-outs ; io_wrapper:u_io|ALUFN_q[3]                                                           ; 54      ;
+; Rule T101: Nodes with more than the specified number of fan-outs ; io_wrapper:u_io|ALUFN_q[0]                                                           ; 47      ;
+; Rule T101: Nodes with more than the specified number of fan-outs ; io_wrapper:u_io|ALUFN_q[1]                                                           ; 37      ;
+; Rule T101: Nodes with more than the specified number of fan-outs ; io_wrapper:u_io|X_low_q[0]                                                           ; 32      ;
+; Rule T101: Nodes with more than the specified number of fan-outs ; digital_system:u_ds|alu:u_alu|Equal4~1                                               ; 33      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0]~clkctrl ; 54      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ALUFN_q[3]                                                           ; 54      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ALUFN_q[0]                                                           ; 47      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ALUFN_q[4]                                                           ; 44      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ALUFN_q[1]                                                           ; 37      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|Equal4~1                                               ; 33      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_low_q[0]                                                           ; 32      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_low_q[1]                                                           ; 26      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ALUFN_q[2]                                                           ; 23      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|pwm_unit:u_pwm|timer_q[6]~22                                     ; 16      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|pwm_unit:u_pwm|timer_q[6]~21                                     ; 16      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[4]                                                           ; 13      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[5]                                                           ; 13      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[7]                                                           ; 13      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[3]                                                           ; 13      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[6]                                                           ; 12      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[1]                                                           ; 12      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[2]                                                           ; 12      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_low_q[0]                                                           ; 11      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_low_q[2]                                                           ; 11      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|Equal4~0                                               ; 10      ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[7]~110                                        ; 9       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|Equal9~0                                               ; 9       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~64                                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|AdderSub:U_AdderSub|carry[0]~0                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ld_X_low                                                             ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[5]~76                                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[2]~80                                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|AdderSub:U_AdderSub|X_mux~0                            ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[3]~84                                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[0]~70                                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ld_X_high                                                            ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~107                                        ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[4]~88                                         ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ld_Y_high                                                            ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|ld_Y_low                                                             ; 8       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[3]~3                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[6]~61                                         ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[2]~2                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[1]~1                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|ALUout_o[1]~63                                         ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|AdderSub:U_AdderSub|Y_mux[7]~0                         ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[4]~4                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; digital_system:u_ds|alu:u_alu|X_shifter[2]~0                                         ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[7]~7                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[0]~0                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[5]~5                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|X_disp[6]~6                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_disp[0]~0                                                          ; 7       ;
+; Rule T102: Top nodes with the highest number of fan-outs         ; io_wrapper:u_io|Y_disp[1]~1                                                          ; 7       ;
++------------------------------------------------------------------+--------------------------------------------------------------------------------------+---------+
+
+
++---------------------------+
+; Design Assistant Messages ;
++---------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Design Assistant
+    Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+    Info: Processing started: Tue Jun  2 20:59:42 2026
+Info: Command: quartus_drc LAB4 -c LAB4
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (332104): Reading SDC File: 'SDC1.sdc'
+Warning (332174): Ignored filter at SDC1.sdc(10): clk could not be matched with a port File: C:/Users/ilay2/Desktop/LAB4 task/Quartus_New/SDC1.sdc Line: 10
+Warning (332049): Ignored create_clock at SDC1.sdc(10): Argument <targets> is an empty collection File: C:/Users/ilay2/Desktop/LAB4 task/Quartus_New/SDC1.sdc Line: 10
+    Info (332050): create_clock -period 6.4 [get_ports clk] File: C:/Users/ilay2/Desktop/LAB4 task/Quartus_New/SDC1.sdc Line: 10
+Info (332110): Deriving PLL clocks
+    Info (332110): create_generated_clock -source {u_pll|altpll_component|auto_generated|pll1|inclk[0]} -divide_by 25 -duty_cycle 50.00 -name {u_pll|altpll_component|auto_generated|pll1|clk[0]} {u_pll|altpll_component|auto_generated|pll1|clk[0]}
+Info (332144): No user constrained base clocks found in the design
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Warning (332056): PLL cross checking found inconsistent PLL clock settings:
+    Warning (332056): Clock: u_pll|altpll_component|auto_generated|pll1|clk[0] with master clock period: 1.000 found on PLL node: u_pll|altpll_component|auto_generated|pll1|clk[0] does not match the master clock period requirement: 20.000
+Info (308046): (Information) Rule T101: Nodes with more than the specified number of fan-outs. (Value defined:30). Found 7 node(s) with highest fan-out.
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[4]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0]~clkctrl" File: C:/Users/ilay2/Desktop/LAB4 task/Quartus_New/db/pll_altpll.v Line: 51
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[3]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[0]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[1]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|X_low_q[0]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|Equal4~1" File: c:/intelfpga_lite/21.1/quartus/libraries/vhdl/synopsys/ieee/syn_arit.vhd Line: 1805
+Info (308044): (Information) Rule T102: Top nodes with the highest number of fan-outs. (Value defined:50). Found 50 node(s) with highest fan-out.
+    Info (308011): Node  "PLL:u_pll|altpll:altpll_component|PLL_altpll:auto_generated|wire_pll1_clk[0]~clkctrl" File: C:/Users/ilay2/Desktop/LAB4 task/Quartus_New/db/pll_altpll.v Line: 51
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[3]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[0]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[4]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[1]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|Equal4~1" File: c:/intelfpga_lite/21.1/quartus/libraries/vhdl/synopsys/ieee/syn_arit.vhd Line: 1805
+    Info (308011): Node  "io_wrapper:u_io|X_low_q[0]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|X_low_q[1]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|ALUFN_q[2]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "digital_system:u_ds|pwm_unit:u_pwm|timer_q[6]~22" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/pwm_unit.vhd Line: 50
+    Info (308011): Node  "digital_system:u_ds|pwm_unit:u_pwm|timer_q[6]~21" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/pwm_unit.vhd Line: 50
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[4]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[5]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[7]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[3]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[6]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[1]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[2]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|Y_low_q[0]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "io_wrapper:u_io|X_low_q[2]" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 77
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|Equal4~0" File: c:/intelfpga_lite/21.1/quartus/libraries/vhdl/synopsys/ieee/syn_arit.vhd Line: 1805
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|ALUout_o[7]~110" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/alu.vhd Line: 19
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|Equal9~0" File: c:/intelfpga_lite/21.1/quartus/libraries/vhdl/synopsys/ieee/syn_arit.vhd Line: 1805
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|ALUout_o[1]~64" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/alu.vhd Line: 19
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|AdderSub:U_AdderSub|carry[0]~0" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/AdderSub.vhd Line: 18
+    Info (308011): Node  "io_wrapper:u_io|ld_X_low" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/io_wrapper.vhd Line: 56
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|ALUout_o[5]~76" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/alu.vhd Line: 19
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|ALUout_o[2]~80" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/alu.vhd Line: 19
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|AdderSub:U_AdderSub|X_mux~0" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/AdderSub.vhd Line: 21
+    Info (308011): Node  "digital_system:u_ds|alu:u_alu|ALUout_o[3]~84" File: C:/Users/ilay2/Desktop/LAB4 task/DUT/alu.vhd Line: 19
+    Info (308002): Truncated list of Design Assistant messages to 30 messages. Go to sections under Design Assistant section of Compilation Report for complete lists of Design Assistant messages generated.
+Info (308007): Design Assistant information: finished post-fitting analysis of current design -- generated 57 information messages and 0 warning messages
+Info: Quartus Prime Design Assistant was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4685 megabytes
+    Info: Processing ended: Tue Jun  2 20:59:43 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:00
+
+

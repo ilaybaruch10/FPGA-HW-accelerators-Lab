@@ -1,0 +1,7 @@
+Early Power Estimator File Generator Status : Successful - Tue Jun  2 17:48:28 2026
+Quartus Prime Version : 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+Revision Name : LAB4
+Top-level Entity Name : system_top
+Family : Cyclone IV E
+Device : EP4CE115F29C7
+Power Estimation Confidence : Low: user provided insufficient toggle rate data

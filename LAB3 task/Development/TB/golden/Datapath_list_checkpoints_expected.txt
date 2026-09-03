@@ -1,0 +1,78 @@
+========================================================================
+ Datapath_tb -- LIST-VIEW CHECKPOINT GOLDEN
+ One row per major event from the transcript. Diff your List window
+ (or `write list result.lst` output) against these expected values.
+========================================================================
+ Column legend (all values in HEX, except flags which are single bits):
+
+   T_ns    = simulation time (approximate, from transcript)
+   IR      = /datapath_tb/U_DUT/IR_q
+   PC      = /datapath_tb/U_DUT/PC_q
+   R0..R8  = /datapath_tb/U_DUT/U_RF/sysRF(0..8)
+   M0      = /datapath_tb/U_DUT/U_DTCM/sysRAM(0)
+   C,Z,N   = Cflag, Zflag, Nflag
+
+========================================================================
+ T_ns    IR    PC    R0    R1    R2    R3    R4    R5    R6    R7    R8    M0    C Z N
+========================================================================
+   60   0000   00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  0 0 0   ; after reset
+  170   0000   00   0000  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  0 0 0   ; ITCM programmed (9 instr)
+  220   C105   01   0000  0005  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  0 0 0   ; mov r1,5         (no flag update)
+  260   C207   02   0000  0005  0007  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  0 0 0   ; mov r2,7         (no flag update)
+  340   0312   03   0000  0005  0007  000C  UUUU  UUUU  UUUU  UUUU  UUUU  UUUU  0 0 0   ; add r3,r1,r2     (5+7=12: C=0 Z=0 N=0)
+  420   1421   04   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  UUUU  1 0 0   ; sub r4,r2,r1     (7-5=2: C=1 no-borrow)
+  520   E300   05   0000  0005  0007  000C  0002  UUUU  UUUU  UUUU  UUUU  000C  1 0 0   ; st  r3,0(r0)     (flags preserved)
+  640   D500   06   0000  0005  0007  000C  0002  000C  UUUU  UUUU  UUUU  000C  1 0 0   ; ld  r5,0(r0)     (flags preserved)
+  720   1612   07   0000  0005  0007  000C  0002  000C  FFFE  UUUU  UUUU  000C  0 0 1   ; sub r6,r1,r2     (5-7=FFFE: C=0 BORROW, N=1)
+  800   1711   08   0000  0005  0007  000C  0002  000C  FFFE  0000  UUUU  000C  1 1 0   ; sub r7,r1,r1     (5-5=0:    C=1 Z=1)
+  880   4812   09   0000  0005  0007  000C  0002  000C  FFFE  0000  0002  000C  0 0 0   ; xor r8,r1,r2     (5^7=2:    C=0 Z=0 N=0)
+  920   4812   09   0000  0005  0007  000C  0002  000C  FFFE  0000  0002  000C  0 0 0   ; M[0] readback ok
+========================================================================
+
+How to use in TextCompare:
+
+ 1. After running the simulation, in ModelSim transcript:
+       write list result.lst
+
+    That dumps your List window to a text file in the current directory.
+
+ 2. Open this file (list_checkpoints_expected.txt) and result.lst side
+    by side in TextCompare.
+
+ 3. The expected file shows ONLY checkpoints (12 rows). The ModelSim
+    dump will have MANY more rows (one per rising clock edge). For each
+    timestamp above, find the matching row in result.lst and confirm
+    the IR / PC / RF / M0 / flag columns match.
+
+ 4. Things to ignore in result.lst that are NOT errors:
+      - Extra rows between the checkpoint times (transient values during
+        multi-cycle execution).
+      - U / X values on the bus when nothing is driving it (tri-state
+        idle).
+      - U values on RF entries that have never been written.
+
+ 5. RED FLAGS that mean the Datapath is broken:
+      - Any row at t >= 220 ns where sysRF(1) is not 0005
+      - sysRF(3) != 000C after t=340 ns                (add result)
+      - sysRF(4) != 0002 after t=420 ns                (sub no-borrow)
+      - sysRAM(0) != 000C after t=520 ns               (st)
+      - sysRF(5) != 000C after t=640 ns                (ld)
+      - sysRF(6) != FFFE after t=720 ns                (sub BORROW)
+      - sysRF(7) != 0000 after t=800 ns                (sub equal)
+      - sysRF(8) != 0002 after t=880 ns                (xor)
+      - Cflag=1 between t>=420 ns and t<720 ns          (sub no-borrow latched)
+      - Cflag=0 at t<420 ns or 720 ns<=t<800 ns         (init/borrow)
+      - Cflag=1 at t>=800 ns and t<880 ns              (sub equal latched)
+      - Cflag=0 at t>=880 ns                            (xor clears it)
+      - Zflag != 1 between t>=800 ns and t<880 ns       (sub-equal sets Z)
+      - Nflag != 1 between t>=720 ns and t<800 ns       (borrow sets N)
+
+========================================================================
+ Quick sanity check independent of the List view: the simulation
+ transcript MUST contain this exact line near the end:
+
+   # ** Note: DTCM M[0] readback OK (= 0x000C)
+
+ If you saw that note + 12 "executed: ..." notes + ZERO "FAIL:" lines,
+ the Datapath is verified spec-compliant.
+========================================================================
