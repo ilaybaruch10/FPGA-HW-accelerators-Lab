@@ -4,7 +4,7 @@ This repository contains the laboratory assignments and the final project for th
 
 The projects focus on digital logic design, processor microarchitecture (from custom multi-cycle CPUs to pipelined RISC-V cores), and hardware acceleration using VHDL. All hardware designs target the **Intel/Altera Cyclone IV E (DE2-115 - EP4CE115F29C7)** FPGA.
 
-## 📁 Repository Structure
+## Repository Structure
 
 * **`LAB1 task`**: Combinational ALU Design. Implementation of a generic n-bit arithmetic and logic unit featuring a ripple-carry adder/subtractor, barrel shifter, and bitwise logic operations.
 * **`LAB2 task`**: Synchronous Sequence Detection System. RTL modeling of a state machine utilizing a shift register and arithmetic comparison to detect specific data sequences.
@@ -21,14 +21,14 @@ The projects focus on digital logic design, processor microarchitecture (from cu
   * Hardware Divider Accelerator running on an independent, higher-frequency clock domain (using CDC synchronizers).
 * **`Compiler_Emulator_Simulator_v2.exe`**: A dedicated utility for compiling code, emulating execution, and generating memory initialization files for the testbenches.
 
-## 🛠️ Tools & Technologies
+## Tools & Technologies
 
 * **Hardware Description Language:** VHDL (compiled with VHDL-2008 standards).
 * **Synthesis & Implementation:** Intel Quartus Prime (tested on version 21.1).
 * **Simulation & Verification:** ModelSim.
 * **Target FPGA:** Terasic DE2-115 (Intel Cyclone IV E).
 
-## 🚀 Simulation & Build Instructions
+## Simulation & Build Instructions
 
 Most projects in this repository support conditional compilation for either simulation or synthesis. 
 
