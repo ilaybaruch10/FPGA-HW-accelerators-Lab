@@ -1,0 +1,74 @@
+C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/CONTROL.VHD {1 {vcom -work work -2008 -explicit -stats=none C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/CONTROL.VHD
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package std_logic_arith
+-- Loading package STD_LOGIC_SIGNED
+-- Loading package cond_compilation_package
+-- Loading package const_package
+-- Compiling entity control
+-- Compiling architecture behavior of control
+
+} {} {}} C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/const_package.vhd {1 {vcom -work work -2008 -explicit -stats=none C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/const_package.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package cond_compilation_package
+-- Compiling package const_package
+
+} {} {}} C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/MULT.vhd {2 {vcom -work work -2008 -explicit -stats=none C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/MULT.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package std_logic_arith
+-- Loading package STD_LOGIC_SIGNED
+-- Compiling entity mult_stage1
+-- Compiling architecture comb of mult_stage1
+-- Compiling entity mult_stage2
+-- Compiling architecture comb of mult_stage2
+** Warning: C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/MULT.vhd(79): (vcom-1514) Range choice direction (downto) does not determine aggregate index range direction (to).
+** Warning: C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/MULT.vhd(80): (vcom-1514) Range choice direction (downto) does not determine aggregate index range direction (to).
+
+} {} {}} C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/IDECODE.VHD {1 {vcom -work work -2008 -explicit -stats=none C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/IDECODE.VHD
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package std_logic_arith
+-- Loading package STD_LOGIC_UNSIGNED
+-- Loading package cond_compilation_package
+-- Loading package const_package
+-- Compiling entity Idecode
+-- Compiling architecture behavior of Idecode
+
+} {} {}} C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/PIPE_REGS.vhd {1 {vcom -work work -2008 -explicit -stats=none C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/PIPE_REGS.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Compiling entity reg_id_ex
+-- Compiling architecture behavior of reg_id_ex
+-- Compiling entity reg_ex_mem
+-- Compiling architecture behavior of reg_ex_mem
+-- Compiling entity reg_mem_wb
+-- Compiling architecture behavior of reg_mem_wb
+
+} {} {}} C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/EXECUTE.VHD {2 {vcom -work work -2008 -explicit -stats=none C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/EXECUTE.VHD
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package std_logic_arith
+-- Loading package STD_LOGIC_SIGNED
+-- Loading package cond_compilation_package
+-- Loading package const_package
+-- Compiling entity Execute
+-- Compiling architecture struct of Execute
+** Warning: C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/EXECUTE.VHD(258): (vcom-1074) Non-locally static OTHERS choice is allowed only if it is the only choice of the only association.
+** Warning: C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/EXECUTE.VHD(264): (vcom-1074) Non-locally static OTHERS choice is allowed only if it is the only choice of the only association.
+** Warning: C:/Users/ilay2/Desktop/LAB5/Lab5-RISCV/Lab5-VHDL_PIPELINED/DUT/EXECUTE.VHD(274): (vcom-1074) Non-locally static OTHERS choice is allowed only if it is the only choice of the only association.
+
+} {} {}}
