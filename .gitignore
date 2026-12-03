@@ -1,0 +1,13 @@
+# Quartus build outputs (regenerated on every compile)
+db/
+incremental_db/
+simulation/
+*.qws
+
+# ModelSim build outputs
+work/
+transcript
+*.wlf
+
+# Backup of the nested .git folders that used to sit inside the lab folders
+_old_nested_git/

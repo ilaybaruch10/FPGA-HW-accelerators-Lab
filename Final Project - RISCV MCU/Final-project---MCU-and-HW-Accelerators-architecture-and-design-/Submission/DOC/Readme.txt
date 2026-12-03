@@ -207,11 +207,20 @@ ITCM.hex, DTCM.hex      The images the memory initialisers read. IFETCH.VHD and
                         DMEMORY.VHD declare
                             init_file => "SIM/RV32IMscMCU/{ITCM,DTCM}.hex"
                         so these two files must be present for the design to
-                        compile at all -- in Quartus especially, where no .do
-                        script runs first to stage them. Each runner overwrites
-                        them with its own benchmark's images before compiling,
-                        so the copies shipped here are simply whichever
-                        benchmark was built last.
+                        compile at all.
+
+                        The path is deliberately RELATIVE, and each tool
+                        resolves it against its own root: ModelSim against the
+                        directory vsim was launched from, Quartus against the
+                        directory holding the project file. Launch vsim at the
+                        submission root and create the Quartus project there,
+                        and both tools land on this folder.
+
+                        Shipped here is RV32IM/test1 -- the benchmark carrying
+                        the golden-model and IPC checks -- so a freshly
+                        programmed board runs the self-validating benchmark.
+                        Each runner overwrites these two files with its own
+                        benchmark's images before compiling.
 
                         The runners also stage DTCM_init.txt from mem/ into this
                         folder at run time, and the testbench writes DTCM.mem

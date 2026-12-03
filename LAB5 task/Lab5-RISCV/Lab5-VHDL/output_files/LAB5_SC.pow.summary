@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Tue Jul 14 20:01:04 2026
+Quartus Prime Version : 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+Revision Name : LAB5_SC
+Top-level Entity Name : RV32I_CORE
+Family : Cyclone IV E
+Device : EP4CE115F29C7
+Power Models : Final
+Total Thermal Power Dissipation : 219.09 mW
+Core Dynamic Thermal Power Dissipation : 22.94 mW
+Core Static Thermal Power Dissipation : 102.19 mW
+I/O Thermal Power Dissipation : 93.96 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data
